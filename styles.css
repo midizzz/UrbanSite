@@ -261,7 +261,8 @@ body.dark .tab-content {
 }
 
 body.dark .card-img.diagram {
-  background: #1a1a1a;
+  /* light panel so the transparent pixel illustrations keep their pale ground shadows and dark outlines */
+  background: #eef1f5;
 }
 
 .card.archive {
