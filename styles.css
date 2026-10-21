@@ -839,6 +839,43 @@ body.dark a.card.jump:hover {
   scroll-margin-top: 1.5rem;
 }
 
+/* WEBSITE card (Engineering, last card in each segment): links to that
+   segment's subsidiary website. Spans the full cards row like
+   .card.archive (on phones the row is one column anyway). The link looks
+   like the form buttons (same blue, radius and 3D shadow; the shadow
+   variables already switch for dark mode). */
+.card.website {
+  grid-column: 1 / -1;
+}
+
+.card.website .website-link {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: #4682B4;
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+  box-shadow: var(--btn-shadow);
+  transition: box-shadow .15s, transform .05s, filter .15s;
+}
+
+.card.website .website-link:hover {
+  box-shadow: var(--btn-shadow-hover);
+  filter: brightness(1.05);
+}
+
+.card.website .website-link:active {
+  box-shadow: var(--btn-shadow-active);
+  transform: translateY(1px);
+  filter: none;
+}
+
+.card.website .website-link:focus-visible {
+  outline: 2px solid var(--btn-focus);
+  outline-offset: 2px;
+}
+
 /* ════════════════════════════════════════════════════════════════════
    LOGO INTRO  (home page only, once per browser session)
    ════════════════════════════════════════════════════════════════════
