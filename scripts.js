@@ -232,6 +232,40 @@ async function fetchDataJson() {
   }
 }
 
+// Phone header: when the top menu wraps onto exactly two lines, mark
+// <html> with .nav-two-lines so styles.css enlarges the logo to span
+// both lines. Always measured with the normal layout (class removed
+// first), then the class is set, so it can't flip back and forth.
+function initTwoLineNavLogo() {
+  const nav = document.querySelector("header nav");
+  if (!nav) return;
+  const root = document.documentElement;
+
+  function lineCount() {
+    const tops = [];
+    nav.querySelectorAll("a").forEach((a) => {
+      const range = document.createRange();
+      range.selectNodeContents(a);
+      const y = range.getBoundingClientRect().top;
+      if (!tops.some((t) => Math.abs(t - y) < 3)) tops.push(y);
+    });
+    return tops.length;
+  }
+
+  function update() {
+    const had = root.classList.contains("nav-two-lines");
+    if (had) root.classList.remove("nav-two-lines");
+    const twoLines = window.innerWidth <= 699 && lineCount() === 2;
+    if (twoLines) root.classList.add("nav-two-lines");
+  }
+
+  update();
+  window.addEventListener("resize", update);
+  window.addEventListener("orientationchange", update);
+  window.addEventListener("load", update);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
+}
+
 // ────────────────────────────────────────────────
 //  INIT FUNCTIONS
 // ────────────────────────────────────────────────
@@ -426,6 +460,7 @@ async function loadAllData() {
 
 document.addEventListener("DOMContentLoaded", () => {
   initThemeToggle();
+  initTwoLineNavLogo();
   initTabs();
   initQuoteForm();
   initSubscribeForm();

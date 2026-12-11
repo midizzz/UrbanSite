@@ -1048,3 +1048,24 @@ main[tabindex="-1"]:focus { outline: none; }
 @keyframes ue-intro-failsafe {
   to { opacity: 0; visibility: hidden; pointer-events: none; }
 }
+
+/* Phone nav on exactly two lines: enlarge the logo so the artwork runs
+   from the top of the first line of menu text to the bottom of the
+   second. scripts.js (initTwoLineNavLogo) adds .nav-two-lines to <html>
+   only while the links sit on exactly 2 lines, measured with the
+   normal layout. The logo PNG has transparent padding, so the image box
+   is a little taller than the artwork: 57px tall, top 17.6px.
+   The bigger logo is wider, so the menu moves 12px right; the matching
+   negative right margin keeps the menu's width (and so its line breaks)
+   the same. Single-line, 3+ line, tablet and desktop layouts unchanged. */
+@media (max-width: 699px) {
+  html.nav-two-lines img[alt="Urban Environmental Logo"] {
+    height: 57px !important;           /* !important beats the inline/attribute height */
+    width: auto;
+    top: 17.6px !important;            /* !important beats the inline style */
+  }
+  html.nav-two-lines nav {
+    margin-left: 72px;                 /* was 60px: clears the wider logo */
+    margin-right: -12px;
+  }
+}
