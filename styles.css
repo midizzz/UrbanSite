@@ -1069,3 +1069,26 @@ main[tabindex="-1"]:focus { outline: none; }
     margin-right: -12px;
   }
 }
+
+/* Phone header padding (under 700px): the nav fills the space between
+   the logo and the sun/moon toggle. The left padding, from the logo's
+   visible right edge to the start of the menu text, and the right
+   padding, from where a line of text may end to the toggle's visible
+   left edge, both equal the header's top spacing (about 24px).
+   Menu text stays left-aligned; line ends can be ragged.
+   Link side margins are 0.5rem (8px), the logo PNG has transparent
+   padding on its right, and the toggle emoji is inset in its button,
+   so the nav margins below are set from those offsets.
+   The two-line enlarged logo is unchanged. Desktop (700px+) unchanged. */
+@media (max-width: 699px) {
+  nav {
+    flex: 1 1 auto;
+    text-align: left;
+    margin-left: 66px;                 /* text starts at 90px = logo edge 66 + 24 */
+    margin-right: 8.5px;               /* text may end 24px before the emoji edge */
+  }
+  html.nav-two-lines nav {
+    margin-left: 89.5px;               /* text starts at 113.5px = enlarged logo edge 89.5 + 24 */
+    margin-right: 8.5px;
+  }
+}

@@ -236,6 +236,10 @@ async function fetchDataJson() {
 // <html> with .nav-two-lines so styles.css enlarges the logo to span
 // both lines. Always measured with the normal layout (class removed
 // first), then the class is set, so it can't flip back and forth.
+// Because the enlarged logo takes more width, the menu can wrap onto a
+// third line; if it is no longer exactly two lines once enlarged, the
+// class is removed again so the logo stays small. Decided once per
+// layout pass, so this can't flip back and forth either.
 function initTwoLineNavLogo() {
   const nav = document.querySelector("header nav");
   if (!nav) return;
@@ -256,7 +260,10 @@ function initTwoLineNavLogo() {
     const had = root.classList.contains("nav-two-lines");
     if (had) root.classList.remove("nav-two-lines");
     const twoLines = window.innerWidth <= 699 && lineCount() === 2;
-    if (twoLines) root.classList.add("nav-two-lines");
+    if (twoLines) {
+      root.classList.add("nav-two-lines");
+      if (lineCount() !== 2) root.classList.remove("nav-two-lines");
+    }
   }
 
   update();
