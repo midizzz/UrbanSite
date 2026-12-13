@@ -232,22 +232,23 @@ async function fetchDataJson() {
   }
 }
 
-// Phone header: when the top menu wraps onto exactly two lines, mark
-// <html> with .nav-two-lines so styles.css enlarges the logo to span
-// both lines. Always measured with the normal layout (class removed
-// first), then the class is set, so it can't flip back and forth.
-// Because the enlarged logo takes more width, the menu can wrap onto a
-// third line; if it is no longer exactly two lines once enlarged, the
-// class is removed again so the logo stays small. Decided once per
-// layout pass, so this can't flip back and forth either.
-function initTwoLineNavLogo() {
+// Phone header (under 700px): the logo stays at its original size.
+// Instead the menu text shrinks so the menu is on at most two lines:
+// the largest font size up to 16px that fits is used. The links' vertical
+// padding is removed and the line spacing set so that, on two lines, the
+// top of the first line's text and the bottom of the second line line up
+// with the top and bottom visible edges of the logo artwork. A single
+// line is centred vertically on the logo. Desktop is left untouched.
+function initMobileNavText() {
   const nav = document.querySelector("header nav");
-  if (!nav) return;
-  const root = document.documentElement;
+  const img = document.querySelector('img[alt="Urban Environmental Logo"]');
+  if (!nav || !img) return;
+  const links = [...nav.querySelectorAll("a")];
+  const canvas = document.createElement("canvas").getContext("2d");
 
   function lineCount() {
     const tops = [];
-    nav.querySelectorAll("a").forEach((a) => {
+    links.forEach((a) => {
       const range = document.createRange();
       range.selectNodeContents(a);
       const y = range.getBoundingClientRect().top;
@@ -256,14 +257,81 @@ function initTwoLineNavLogo() {
     return tops.length;
   }
 
+  function setFontSize(px) {
+    links.forEach((a) => { a.style.fontSize = px + "px"; });
+  }
+
+  // Font metrics of the menu text: the text range runs from the font's
+  // ascent to its descent, the capitals from the cap height to the baseline.
+  function metrics() {
+    const cs = getComputedStyle(links[0]);
+    canvas.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const m = canvas.measureText("HOME");
+    return { asc: m.fontBoundingBoxAscent, desc: m.fontBoundingBoxDescent, cap: m.actualBoundingBoxAscent };
+  }
+
+  function clear() {
+    links.forEach((a) => { a.style.fontSize = ""; a.style.paddingTop = ""; a.style.paddingBottom = ""; });
+    nav.style.lineHeight = ""; links.forEach((a) => { a.style.lineHeight = ""; });
+    nav.style.transform = "";
+  }
+
   function update() {
-    const had = root.classList.contains("nav-two-lines");
-    if (had) root.classList.remove("nav-two-lines");
-    const twoLines = window.innerWidth <= 699 && lineCount() === 2;
-    if (twoLines) {
-      root.classList.add("nav-two-lines");
-      if (lineCount() !== 2) root.classList.remove("nav-two-lines");
+    clear();
+    if (window.innerWidth > 699) return;
+    links.forEach((a) => { a.style.paddingTop = "0px"; a.style.paddingBottom = "0px"; });
+
+    setFontSize(16);
+    if (lineCount() > 2) {
+      let lo = 4, hi = 16;
+      for (let i = 0; i < 16; i++) {
+        const mid = (lo + hi) / 2;
+        setFontSize(mid);
+        if (lineCount() <= 2) lo = mid; else hi = mid;
+      }
+      setFontSize(lo);
     }
+
+    const n = lineCount();
+    const ir = img.getBoundingClientRect();
+    const logoTop = ir.top + ir.height * 39 / 378;     // logo PNG artwork bounds
+    const logoBottom = ir.top + ir.height * 339 / 378;
+
+    if (n === 2) {
+      // Distance between the two baselines = logo artwork height - cap height.
+      const want = (logoBottom - logoTop) - metrics().cap;
+      // Line boxes snap to whole pixels, so the baseline distance jumps
+      // and a correction loop can settle 1px off. Scan line-heights
+      // around the target and keep the one whose baseline distance is
+      // closest to it.
+      const measurePitch = (lh) => {
+        nav.style.lineHeight = lh + "px"; links.forEach((a) => { a.style.lineHeight = lh + "px"; });
+        const bottoms = links.map((a) => {
+          const r = document.createRange();
+          r.selectNodeContents(a);
+          return r.getBoundingClientRect().bottom;
+        });
+        return Math.max(...bottoms) - Math.min(...bottoms);
+      };
+      let best = null;
+      for (let lh = want - 4; lh <= want + 4; lh += 0.25) {
+        const err = Math.abs(measurePitch(lh) - want);
+        if (!best || err < best.err - 0.01) best = { lh, err };
+      }
+      measurePitch(best.lh);
+    }
+    const m = metrics();
+    const rs = links.map((a) => {
+      const r = document.createRange();
+      r.selectNodeContents(a);
+      return r.getBoundingClientRect();
+    });
+    const textTop = Math.min(...rs.map((b) => b.top)) + (m.asc - m.cap);
+    const textBottom = Math.max(...rs.map((b) => b.bottom)) - m.desc;
+    const dy = n === 2
+      ? logoTop - textTop
+      : (logoTop + logoBottom) / 2 - (textTop + textBottom) / 2;
+    nav.style.transform = `translateY(${dy}px)`;
   }
 
   update();
@@ -467,7 +535,7 @@ async function loadAllData() {
 
 document.addEventListener("DOMContentLoaded", () => {
   initThemeToggle();
-  initTwoLineNavLogo();
+  initMobileNavText();
   initTabs();
   initQuoteForm();
   initSubscribeForm();

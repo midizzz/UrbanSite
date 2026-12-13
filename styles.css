@@ -1049,46 +1049,23 @@ main[tabindex="-1"]:focus { outline: none; }
   to { opacity: 0; visibility: hidden; pointer-events: none; }
 }
 
-/* Phone nav on exactly two lines: enlarge the logo so the artwork runs
-   from the top of the first line of menu text to the bottom of the
-   second. scripts.js (initTwoLineNavLogo) adds .nav-two-lines to <html>
-   only while the links sit on exactly 2 lines, measured with the
-   normal layout. The logo PNG has transparent padding, so the image box
-   is a little taller than the artwork: 57px tall, top 17.6px.
-   The bigger logo is wider, so the menu moves 12px right; the matching
-   negative right margin keeps the menu's width (and so its line breaks)
-   the same. Single-line, 3+ line, tablet and desktop layouts unchanged. */
-@media (max-width: 699px) {
-  html.nav-two-lines img[alt="Urban Environmental Logo"] {
-    height: 57px !important;           /* !important beats the inline/attribute height */
-    width: auto;
-    top: 17.6px !important;            /* !important beats the inline style */
-  }
-  html.nav-two-lines nav {
-    margin-left: 72px;                 /* was 60px: clears the wider logo */
-    margin-right: -12px;
-  }
-}
-
-/* Phone header padding (under 700px): the nav fills the space between
-   the logo and the sun/moon toggle. The left padding, from the logo's
-   visible right edge to the start of the menu text, and the right
-   padding, from where a line of text may end to the toggle's visible
-   left edge, both equal the header's top spacing (about 24px).
-   Menu text stays left-aligned; line ends can be ragged.
-   Link side margins are 0.5rem (8px), the logo PNG has transparent
-   padding on its right, and the toggle emoji is inset in its button,
-   so the nav margins below are set from those offsets.
-   The two-line enlarged logo is unchanged. Desktop (700px+) unchanged. */
+/* Phone header (under 700px): the logo keeps its original size (40px
+   tall) at every width; it is no longer enlarged for a two-line menu.
+   Instead the menu text is made smaller so the menu is at most two
+   lines. scripts.js (initMobileNavText) picks the largest font size up
+   to 16px that fits on two lines, sets the line spacing so that on two
+   lines the top of the first line and the bottom of the second line
+   meet the logo artwork's top and bottom edges, and centres a single
+   line on the logo.
+   Side padding stays 24px: from the logo's visible right edge (66px) to
+   the start of the menu text, and from where a line of text may end to
+   the toggle's visible left edge. Link side margins are 0.5rem (8px).
+   Menu text stays left-aligned. Desktop (700px+) unchanged. */
 @media (max-width: 699px) {
   nav {
     flex: 1 1 auto;
     text-align: left;
     margin-left: 66px;                 /* text starts at 90px = logo edge 66 + 24 */
     margin-right: 8.5px;               /* text may end 24px before the emoji edge */
-  }
-  html.nav-two-lines nav {
-    margin-left: 89.5px;               /* text starts at 113.5px = enlarged logo edge 89.5 + 24 */
-    margin-right: 8.5px;
   }
 }
