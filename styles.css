@@ -231,6 +231,53 @@ body.dark .tab-content {
   background: #222;
 }
 
+/* Metrics "CHART" tab (metrics-chart.js). Share price uses the site's blues
+   #093f7c (light) / #9cc3e6 (dark); the Bitcoin line, its legend and tooltip
+   swatches and hover dot use Bitcoin orange #F7931A (light and dark). */
+.price-btc-chart { position: relative; }
+.pc-intro { margin: 0.5rem 0 0.75rem; font-size: 0.85rem; opacity: 0.85; }
+.pc-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pc-grid { stroke: #C4D2DE; stroke-width: 1; }
+.pc-base { stroke: #4682B4; stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.7; }
+.pc-tick { fill: #2f2e2e; font-family: 'Montserrat', sans-serif; font-size: 11px; }
+.pc-btc { fill: none; stroke: #F7931A; stroke-width: 1.75; stroke-linejoin: round; }
+.pc-share { fill: none; stroke: #093f7c; stroke-width: 2.5; stroke-linejoin: round; }
+.pc-dot { fill: #fafafa; stroke: #093f7c; stroke-width: 2; }
+.pc-cross { stroke: #4682B4; stroke-width: 1; opacity: 0.6; }
+.pc-mdot { stroke-width: 2; }
+.pc-mdot-btc { fill: #F7931A; stroke: #fafafa; }
+.pc-mdot-share { fill: #093f7c; stroke: #fafafa; }
+.pc-legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-bottom: 0.5rem; font-size: 0.85rem; }
+.pc-k::before { content: ""; display: inline-block; width: 1.25rem; height: 3px; margin-right: 0.4rem; vertical-align: middle; background: #4682B4; }
+.pc-k-share::before { background: #093f7c; height: 4px; }
+.pc-k-btc::before { background: #F7931A; }
+.pc-tip { position: absolute; top: 2.25rem; z-index: 2; padding: 0.4rem 0.6rem; border-radius: 6px; font-size: 0.8rem; line-height: 1.5; pointer-events: none; white-space: nowrap;
+  background: #fdfdfd; color: #2f2e2e; border: 1px solid #C4D2DE; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+.pc-tip strong, .pc-tip .pc-k { display: block; }
+.pc-tip em { font-style: normal; opacity: 0.7; }
+.pc-tip .pc-k { margin-top: 0.15rem; }
+.pc-summary { margin: 0.75rem 0 0; font-size: 0.85rem; }
+.pc-status { margin: 0.5rem 0; }
+
+body.dark .pc-grid { stroke: #4A7396; }   /* was #315372 (2.0:1 on the #222 panel); now 3.2:1, gridlines visible in dark mode */
+body.dark .pc-tick { fill: #C4D2DE; }
+body.dark .pc-share { stroke: #9cc3e6; }
+body.dark .pc-dot { fill: #222; stroke: #9cc3e6; }
+body.dark .pc-mdot-share { fill: #9cc3e6; stroke: #222; }
+body.dark .pc-mdot-btc { stroke: #222; }
+body.dark .pc-k-share::before { background: #9cc3e6; }
+body.dark .pc-tip { background: #111; color: #fdfdfd; border-color: #315372; box-shadow: 0 2px 6px rgba(0,0,0,.6); }
+/* Narrow screens: the floating tooltip covered the y-axis labels and the lines.
+   Show it as a static block between the legend and the chart instead. */
+@media (max-width: 600px) {
+  .price-btc-chart { display: flex; flex-direction: column; }
+  .price-btc-chart .pc-legend { order: 1; }
+  .price-btc-chart .pc-tip { order: 2; position: static; margin: 0 0 0.5rem; white-space: normal; }
+  .price-btc-chart .pc-svg { order: 3; }
+  .price-btc-chart .pc-summary { order: 4; }
+  .price-btc-chart .pc-status { order: 3; }
+}
+
 .card-img {
   width: 100%;
   height: 160px;
