@@ -6,6 +6,7 @@
   <title>UE - Metrics</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="scripts.js"></script>
+  <script defer src="metrics-chart.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -140,7 +141,7 @@
         <h3>ENTERPRISE VALUE</h3>
         <p id="enterprise-value">—</p>
       </div>
-      <div class="card" title="Modified net asset value. This statistic shows the ratio of Enterprise Value to BTC Holdings Value">
+      <div class="card" title="Market cap to NAV">
         <h3>MNAV</h3>
         <p id="m-nav">—</p>
       </div>
@@ -219,7 +220,8 @@
     </section>
 
     <div class="tabs">
-      <button class="tab-btn active" data-tab="btc-tab">BTC DETAIL</button>
+      <button class="tab-btn active" data-tab="chart-tab">CHART</button>
+      <button class="tab-btn" data-tab="btc-tab">BTC DETAIL</button>
       <button class="tab-btn" data-tab="shares-tab">SHARES DETAIL</button>
       <button class="tab-btn" data-tab="cash-tab">CASH DETAIL</button>
       <button class="tab-btn" data-tab="debt-tab">DEBT DETAIL</button>
@@ -229,7 +231,12 @@
 -->
     </div>
 
-    <section id="btc-tab" class="tab-content active">
+    <section id="chart-tab" class="tab-content active">
+      <h3>STANDARD SHARE PRICE INDEXED TO 1.00 FROM BSE</h3>
+      <div id="price-btc-chart" class="price-btc-chart"></div>
+    </section>
+
+    <section id="btc-tab" class="tab-content">
       <h3>BTC HOLDINGS BREAKDOWN</h3>
       <pre id="btc-detail">—</pre>
     </section>

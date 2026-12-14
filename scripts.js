@@ -8,7 +8,7 @@
 // ────────────────────────────────────────────────
 
 const apiKey = "AIzaSyDig1pzwMpM923E4tDyKN_KMcBqfz9lfH8";
-const sheetId = "1xIoXT6tGCO55drQC8BCBVfd4xCiG301CtLK62y8vA58";
+const sheetId = "1dFELL8R7z-BgC7JxZHQZmido3EAtyKytKU2hO1cGHxE";
 const sheetRange = "Metrics!A2:B150";
 const sheetFetchTimeoutMs = 8000;
 
@@ -203,7 +203,6 @@ async function fetchSheetMetrics() {
       // Parse number (tolerant to $, commas, spaces, etc.)
       let numStr = (valRaw || "").toString()
         .replace(/[^\d.-]/g, '')
-        .replace(/^[-.]+/, '')
         .replace(/[.]+/g, '.')
         .replace(/,$/, '');
 
